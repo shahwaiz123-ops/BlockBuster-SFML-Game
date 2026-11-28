@@ -1,4 +1,4 @@
-#include<cstdlib>
+﻿#include<cstdlib>
 #include <SFML/Graphics.hpp>
 #include <iostream>
 #include<fstream>
@@ -162,7 +162,7 @@ void drawMenu(RenderWindow& window, Font& font, int gameStarted)
     string options[3] = {
         "NEW GAME",
         "CONTINUE GAME",
-        "EXIT GAME"
+        "EXIT"
     };
     Vector2f mouse = window.mapPixelToCoords(Mouse::getPosition(window));
     RectangleShape button({ 300.f, 60.f });
@@ -278,7 +278,7 @@ void drawMenu(RenderWindow& window, Font& font, int gameStarted)
     paddle.setOutlineColor(Color(30, 100, 150));
     window.draw(paddle);
     // 15. Footer
-    Text footer(font, "CLASSIC ARCADE  |  V1.0", 13);
+    Text footer(font, "GRAPHICS-->NVIDIA  |  ROCKSTAR GAMES", 13);
     footer.setFillColor(Color(130, 150, 187));
     centertext(footer, 300.f, 668.f);
     window.draw(footer);
@@ -337,7 +337,7 @@ void handleInput(RenderWindow& window,int& screen, int& gameStarted,int& score, 
         }
     }
 }
-void updategame(int& paddleX, int& ballX, int& ballY, bool launched, int screen, int& dx, int& dy)
+void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int screen, int& dx, int& dy)
 {
     
     /*------------------------------------
@@ -463,8 +463,8 @@ int main()
     int score = 0;
     int level = 1;
     int paddleX = 250;
-    int ballX = 294;
-    int ballY = 638;
+    int ballX = 294;   //295 because requirement ballX= paddleX+44 so we take first as 294
+    int ballY = 638;  //given
 
     int dx = 0;
     int dy = 0;
