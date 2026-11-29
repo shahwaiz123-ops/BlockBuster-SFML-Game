@@ -399,11 +399,7 @@ bool checkingBricks(int ballX, int ballY, int bricks[8][10], bool hit[8][10], in
                  {
                     bricks[r][c]--;
                      hit[r][c] = true;
-                      if (bricks[r][c]==0)
-                        score =score+50;
-                      else
-                      score =score+10;
-                   }
+                  }
                }
 
             }
@@ -471,6 +467,7 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int screen
                 ballX = ballX - dx;//undo x_movement
                 dx = -dx;//revesing dx 
             }
+            //brick breaking 
             else if (checkingBricks(ballX, ballY, bricks, hit, score))
             {
                 ballX -= dx;
@@ -482,6 +479,7 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int screen
                 ballY = ballY - dy;//undo y movement 
                 dy = -dy;//reversing dy
             }
+            //brick breaking 
             else if (checkingBricks(ballX, ballY, bricks, hit, score))
             {
                 ballY -= dy;
@@ -522,9 +520,10 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int screen
             }
         }
         //TASK 4:- lives and score updating
+        //LIVES LOGIC 
         if (ballY > 700)
         {
-            life = life-1;
+            life = life - 1;
             ballX = paddleX + 44;
             ballY = 638;
             dx = 0;
