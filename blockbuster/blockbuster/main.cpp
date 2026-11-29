@@ -395,7 +395,7 @@ bool checkingBricks(int ballX, int ballY, int bricks[8][10], bool hit[8][10], in
              if(bricks[r][c]>0||hit[r][c])
               {
                   collision=true;
-                  if(hit[r][c]= false)
+                  if(hit[r][c]==false)
                  {
                     bricks[r][c]--;
                      hit[r][c] = true;
@@ -413,7 +413,7 @@ bool checkingBricks(int ballX, int ballY, int bricks[8][10], bool hit[8][10], in
     }
     return collision;
 }
-void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int screen, int& dx, int& dy,int &life)
+void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int screen, int& dx, int& dy,int &life,int bricks[8][10],int &score)
 {
     
     /*------------------------------------
@@ -462,6 +462,7 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int screen
         }
         else
         {
+            bool hit[8][10] = {};
             // ball movemnet
             ballX=ballX+dx;
             //TASK3:-BALL BOUNCING and paddle collision
@@ -470,11 +471,21 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int screen
                 ballX = ballX - dx;//undo x_movement
                 dx = -dx;//revesing dx 
             }
+            else if (checkingBricks(ballX, ballY, bricks, hit, score))
+            {
+                ballX -= dx;
+                dx = -dx;
+            }
             ballY=ballY+dy;
             if (ballY < 50)//ball bouncing top
             {
                 ballY = ballY - dy;//undo y movement 
                 dy = -dy;//reversing dy
+            }
+            else if (checkingBricks(ballX, ballY, bricks, hit, score))
+            {
+                ballY -= dy;
+                dy = -dy;
             }
             if (dy > 0 && ballX + 12 > paddleX && ballX < paddleX + 100 && ballY + 12>650 && ballY < 664)
             {
@@ -603,7 +614,7 @@ int main()
         if (!window.isOpen())
             break;
         // Update
-        updategame(paddleX,ballX,ballY,launched,screen,dx,dy,life);
+        updategame(paddleX,ballX,ballY,launched,screen,dx,dy,life,bricks,score);
         // Draw
         drawGame(window, font, screen, gameStarted,bricks,paddleX,ballX,ballY,score,life);
     }
