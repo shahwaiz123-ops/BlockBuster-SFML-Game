@@ -476,6 +476,7 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int screen
                 }
             }
         }
+        //TASK 4:- lives and score updating
         if (ballY > 700)
         {
             life = life-1;
@@ -486,21 +487,10 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int screen
             launched = false;
         }
     }
-    //TASK 4:-BRICK BREAKING
 
-
-
-
-      //TASK 5:-SCORE AND LIVES
     
 }
-
-
-      
-
-
-    
-
+  
    
 void drawGame(RenderWindow& window,Font& font, int screen, int gameStarted,const int bricks[8][10],int paddleX,int ballX,int ballY,int score,int life)
 {
