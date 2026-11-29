@@ -337,6 +337,48 @@ void handleInput(RenderWindow& window,int& screen, int& gameStarted,int& score, 
         }
     }
 }
+void HUD(RenderWindow& window, Font& font, int score, int life)
+{
+    // HUD header
+    RectangleShape hud({ 600.f, 50.f });
+    hud.setFillColor(Color::Black);
+    window.draw(hud);
+    // Score display
+    Text heading(font, "Score:", 22);
+    heading.setPosition({ 20.f, 10.f });
+    window.draw(heading);
+    // score into characters
+    char digits[12];
+    int temp = score;
+    int count = 1;
+    while (temp >= 10)
+    {
+        temp = temp / 10;
+        count++;
+    }
+    digits[count] = '\0';
+    temp = score;
+    for (int i = count - 1; i >= 0; i--)
+    {
+        digits[i] = (temp % 10) + '0';
+        temp = temp / 10;
+    }
+    Text scoreText(font, digits, 22);
+    scoreText.setPosition({ 100.f, 10.f });
+    window.draw(scoreText);
+    // Lives display
+    Text livesText(font, "Lives:", 22);
+    livesText.setPosition({ 440.f, 10.f });
+    window.draw(livesText);
+    // Lives into circles
+    CircleShape lifecircle(8.f);
+    lifecircle.setFillColor(Color::Red);
+    for (int i = 0; i < life; i++)
+    {
+        lifecircle.setPosition({ 510.f + i * 25.f, 17.f });
+        window.draw(lifecircle);
+    }
+}
 void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int screen, int& dx, int& dy)
 {
     
@@ -435,22 +477,23 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int screen
             }
         }
     }
+    //TASK 4:-BRICK BREAKING
+
+
+
+
+      //TASK 5:-SCORE AND LIVES
+    
 }
 
 
       
 
 
-      //TASK 4:-BRICK BREAKING
-
-
-
-      //TASK 5:-SCORE AND LIVES
-    
     
 
    
-void drawGame(RenderWindow& window,Font& font, int screen, int gameStarted,const int bricks[8][10],int paddleX,int ballX,int ballY)
+void drawGame(RenderWindow& window,Font& font, int screen, int gameStarted,const int bricks[8][10],int paddleX,int ballX,int ballY,int score,int life)
 {
     window.clear(Color(25, 25, 45));
     // Main menu screen
@@ -463,6 +506,7 @@ void drawGame(RenderWindow& window,Font& font, int screen, int gameStarted,const
     {
         drawBricks(window,bricks);
         drawPlayer(window,paddleX,ballX,ballY);
+        HUD(window, font, score, life);
     }
     window.display();
 }
@@ -506,6 +550,7 @@ int main()
     int gameStarted = 0;
     int score = 0;
     int level = 1;
+    int life = 3;
     int paddleX = 250;
     int ballX = 294;   //295 because requirement ballX= paddleX+44 so we take first as 294
     int ballY = 638;  //given
@@ -527,7 +572,7 @@ int main()
         // Update
         updategame(paddleX,ballX,ballY,launched,screen,dx,dy);
         // Draw
-        drawGame(window, font, screen, gameStarted,bricks,paddleX,ballX,ballY);
+        drawGame(window, font, screen, gameStarted,bricks,paddleX,ballX,ballY,score,life);
     }
 
     return 0;
