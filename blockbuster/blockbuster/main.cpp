@@ -379,7 +379,7 @@ void HUD(RenderWindow& window, Font& font, int score, int life)
         window.draw(lifecircle);
     }
 }
-void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int screen, int& dx, int& dy)
+void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int screen, int& dx, int& dy,int &life)
 {
     
     /*------------------------------------
@@ -476,6 +476,15 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int screen
                 }
             }
         }
+        if (ballY > 700)
+        {
+            life = life-1;
+            ballX = paddleX + 44;
+            ballY = 638;
+            dx = 0;
+            dy = 0;
+            launched = false;
+        }
     }
     //TASK 4:-BRICK BREAKING
 
@@ -570,7 +579,7 @@ int main()
         if (!window.isOpen())
             break;
         // Update
-        updategame(paddleX,ballX,ballY,launched,screen,dx,dy);
+        updategame(paddleX,ballX,ballY,launched,screen,dx,dy,life);
         // Draw
         drawGame(window, font, screen, gameStarted,bricks,paddleX,ballX,ballY,score,life);
     }
