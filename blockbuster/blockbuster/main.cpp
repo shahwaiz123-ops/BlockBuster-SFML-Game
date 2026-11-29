@@ -388,7 +388,17 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int screen
         {
             // ball movemnet
             ballX=ballX+dx;
+            if (ballX < 0 || ballX + 12>600)//ball bouncing left or right 
+            {
+                ballX = ballX - dx;//undo x_movement
+                dx = -dx;//revesing dx 
+            }
             ballY=ballY+dy;
+            if (ballY < 50)//ball bouncing top
+            {
+                ballY = ballY - dy;//undo y movement 
+                dy = -dy;//reversing dy
+            }
         }
     }
 }
