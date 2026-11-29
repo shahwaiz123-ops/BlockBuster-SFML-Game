@@ -415,6 +415,7 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int screen
     /*------------------------------------
              TO DO FUNCTIONS 
     ------------------------------------*/
+    bool hit[8][10] = {}; //for score updating
     if (screen == 1)
     {
     //TASK 1:-PADDLE MOVEMENT
@@ -458,7 +459,6 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int screen
         }
         else
         {
-            bool hit[8][10] = {};
             // ball movemnet
             ballX=ballX+dx;
             //TASK3:-BALL BOUNCING and paddle collision
@@ -529,11 +529,32 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int screen
             dx = 0;
             dy = 0;
             launched = false;
+
+        }
+        for (int r = 0;r < 8;r++)
+        {
+            for (int c = 0;c < 10;c++)
+            {
+                if (hit[r][c] == true)
+                {
+                    if (bricks[r][c] == 0)
+                    {
+                        score = score + 50;
+
+                    }
+                    else
+                    {
+                        score = score + 10;
+
+                    }
+                }
+            }
         }
     }
 
     
 }
+
   
    
 void drawGame(RenderWindow& window,Font& font, int screen, int gameStarted,const int bricks[8][10],int paddleX,int ballX,int ballY,int score,int life)
