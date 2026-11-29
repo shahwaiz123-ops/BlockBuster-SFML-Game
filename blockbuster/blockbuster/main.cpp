@@ -388,6 +388,7 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int screen
         {
             // ball movemnet
             ballX=ballX+dx;
+            //TASK3:-BALL BOUNCING and paddle collision
             if (ballX < 0 || ballX + 12>600)//ball bouncing left or right 
             {
                 ballX = ballX - dx;//undo x_movement
@@ -399,12 +400,45 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int screen
                 ballY = ballY - dy;//undo y movement 
                 dy = -dy;//reversing dy
             }
+            if (dy > 0 && ballX + 12 > paddleX && ballX < paddleX + 100 && ballY + 12>650 && ballY < 664)
+            {
+                ballY = 638;
+                dy = -5;
+                int ballcentre = ballX + 6;
+                int hitposition = ballcentre - paddleX;
+                int hitsection = hitposition / 25;
+                if (hitsection < 0)//boundary checking 
+                {
+                    hitsection = 0;
+                }
+                if (hitsection > 3)// boundary checking
+                {
+                    hitsection = 3;
+                }
+                //ball direction after hitting paddle
+                if (hitsection == 0)
+                {
+                    dx = -6;
+                }
+                else if (hitsection == 1)
+                {
+                    dx = -3;
+                }
+                else if (hitsection == 2)
+                {
+                    dx = 3;
+                }
+                else if (hitsection == 3)
+                {
+                    dx = 6;
+                }
+            }
         }
     }
 }
 
 
-      //TASK3:-BALL BOUNCING
+      
 
 
       //TASK 4:-BRICK BREAKING
