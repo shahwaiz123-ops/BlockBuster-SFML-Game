@@ -379,6 +379,40 @@ void HUD(RenderWindow& window, Font& font, int score, int life)
         window.draw(lifecircle);
     }
 }
+bool checkingBricks(int ballX, int ballY, int bricks[8][10], bool hit[8][10], int& score)
+{
+    bool collision=false;
+    for(int i=0;i<2;i++)
+    {
+      for(int j=0;j<2;j++)
+        {
+        int cx=ballX+i*12;
+          int cy=ballY+j*12;
+     if (cx >= 0 && cx < 600 && cy >= 100 && cy < 300)
+        {
+           int r=(cy-100)/25;
+             int c=cx/60;
+             if(bricks[r][c]>0||hit[r][c])
+              {
+                  collision=true;
+                  if(hit[r][c]= false)
+                 {
+                    bricks[r][c]--;
+                     hit[r][c] = true;
+                      if (bricks[r][c]==0)
+                        score =score+50;
+                      else
+                      score =score+10;
+                   }
+               }
+
+            }
+
+        }
+
+    }
+    return collision;
+}
 void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int screen, int& dx, int& dy,int &life)
 {
     
