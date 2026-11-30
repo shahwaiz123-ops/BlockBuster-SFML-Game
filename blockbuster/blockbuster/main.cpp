@@ -287,6 +287,29 @@ void drawMenu(RenderWindow& window, Font& font, int gameStarted)
     window.draw(footer);
 }
 bool loadlevel(int bricks[8][10]);
+//saving game
+bool savegame(int score, int life, const int bricks[8][10])
+{
+    ofstream fout("savegame.txt");
+    if (!fout)
+    {
+        cout << "Unable to save the game" << endl;
+        return false;
+    }
+    // SAVING SCORE AND LIFE
+    fout << score << " " << life << endl;
+    //TODO:- SAVE BRICKS USING NESTED LOOPS
+    for (int r = 0;r < 8;r++)
+    {
+        for (int c = 0;c < 10;c++)
+        {
+            fout << bricks[r][c] << " ";
+        }
+        fout << endl;
+    }
+    fout.close();
+    return !fout.fail();
+}
 void handleInput(RenderWindow& window,int& gamestate, int& gameStarted,int& score, int& level,int &life,int& paddleX,int & ballX,int &ballY,int &dx,int &dy,bool& launched,int bricks[8][10])
 {
     while (const auto event = window.pollEvent())
