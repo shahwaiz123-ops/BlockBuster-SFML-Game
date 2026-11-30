@@ -328,9 +328,12 @@ void handleInput(RenderWindow& window,int& gamestate, int& gameStarted,int& scor
             case PLAYING:
                 if (key->code == Keyboard::Key::Escape)
                 {
-                    gameStarted = 1;
-                    gamestate = MENU;
+                    if (savegame(score, life, bricks))
+                    {
+                        gameStarted = 1;
+                        gamestate = MENU;
 
+                    }
                 }
                 break;
             case WIN:
