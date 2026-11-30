@@ -412,7 +412,7 @@ bool checkingBricks(int ballX, int ballY, int bricks[8][10], bool hit[8][10], in
     }
     return collision;
 }
-void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int gamestate, int& dx, int& dy,int &life,int bricks[8][10],int &score)
+void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int& gamestate, int& dx, int& dy,int &life,int bricks[8][10],int &score)
 {
     
     /*------------------------------------
@@ -567,11 +567,11 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int gamest
         }
         if (life <=0)
         {
-            gamestate = 3;
+            gamestate = GAME_OVER;
         }
         else if (left == 0)
         {
-            gamestate = 2;
+            gamestate = WIN;
         }
 
     }
@@ -590,14 +590,14 @@ void drawGame(RenderWindow& window,Font& font, int gamestate, int gameStarted,co
         drawMenu(window, font, gameStarted);
     }
     // Gameplay gamestate
-    else if (gamestate == 1)
+    else if (gamestate == PLAYING)
     {
         drawBricks(window,bricks);
         drawPlayer(window,paddleX,ballX,ballY);
         HUD(window, font, score, life);
     }
     //winning screen
-    else if (gamestate == WIN)
+    else if (gamestate ==WIN )
     {
         Text winText(font,"YOU WIN!",50);
         winText.setFillColor(Color::Green);
