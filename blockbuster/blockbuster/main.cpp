@@ -567,6 +567,42 @@ void movepaddle(int& paddleX)
         paddleX = WINDOW_WIDTH - PADDLE_WIDTH;
     }
 }
+void bounceonpaddle(int paddleX, int ballX, int& ballY, int& dx, int& dy)
+{
+    if (dy > 0 && ballX + 12 > paddleX && ballX < paddleX + 100 && ballY + 12>650 && ballY < 664)
+    {
+        ballY = 638;
+        dy = -BALL_SPEED_Y;
+        int ballcentre = ballX + 6;
+        int hitposition = ballcentre - paddleX;
+        int hitsection = hitposition / 25;
+        if (hitsection < 0)//boundary checking 
+        {
+            hitsection = 0;
+        }
+        if (hitsection > 3)// boundary checking
+        {
+            hitsection = 3;
+        }
+        //ball direction after hitting paddle
+        if (hitsection == 0)
+        {
+            dx = -6;
+        }
+        else if (hitsection == 1)
+        {
+            dx = -3;
+        }
+        else if (hitsection == 2)
+        {
+            dx = 3;
+        }
+        else if (hitsection == 3)
+        {
+            dx = 6;
+        }
+    }
+}
 void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int& gamestate, int& dx, int& dy,int &life,int bricks[8][10],int &score)
 {
     
@@ -630,39 +666,7 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int& games
                 ballY -= dy;
                 dy = -dy;
             }
-            if (dy > 0 && ballX + 12 > paddleX && ballX < paddleX + 100 && ballY + 12>650 && ballY < 664)
-            {
-                ballY = 638;
-                dy = -BALL_SPEED_Y;
-                int ballcentre = ballX + 6;
-                int hitposition = ballcentre - paddleX;
-                int hitsection = hitposition / 25;
-                if (hitsection < 0)//boundary checking 
-                {
-                    hitsection = 0;
-                }
-                if (hitsection > 3)// boundary checking
-                {
-                    hitsection = 3;
-                }
-                //ball direction after hitting paddle
-                if (hitsection == 0)
-                {
-                    dx = -6;
-                }
-                else if (hitsection == 1)
-                {
-                    dx = -3;
-                }
-                else if (hitsection == 2)
-                {
-                    dx = 3;
-                }
-                else if (hitsection == 3)
-                {
-                    dx = 6;
-                }
-            }
+            bounceonpaddle(paddleX, ballX, ballY, dx, dy);
         }
         //TASK 4:- lives and score updating
         //LIVES LOGIC 
