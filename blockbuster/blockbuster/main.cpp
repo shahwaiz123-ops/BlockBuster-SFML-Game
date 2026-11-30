@@ -244,7 +244,7 @@ void drawMenu(RenderWindow& window, Font& font, int gameStarted)
         // Continue status
         if (disabled)
         {
-            Text status(font, "NO ACTIVE GAME", 10);
+            Text status(font, "NO SAVED GAME", 10);
             status.setFillColor(Color(126, 141, 166));
             centertext(status, 300.f, y + 47.f);
             window.draw(status);
@@ -309,6 +309,42 @@ bool savegame(int score, int life, const int bricks[8][10])
     }
     fout.close();
     return !fout.fail();
+}
+bool loadGame(int& score, int& life, int bricks[8][10])
+{
+    ifstream fin("savegame.txt");
+    if (!fin)
+    {
+        cout << "No saved game" << endl;
+        return false;
+    }
+    // Read score and lives
+    fin >> score >> life;
+    if (!fin)
+    {
+        return false;
+    }
+    // TODO: Read saved bricks using nested loops
+    for (int r = 0;r < 8;r++)
+    {
+        for (int c = 0;c < 10;c++)
+        {
+            fin >> bricks[r][c];
+            if (!fin || bricks[r][c] < 0 || bricks[r][c]>3)
+            {
+                cout << "invalid game safe";
+                cout << endl;
+                return false;
+            }
+        }
+    }
+    fin.close();
+    return true;
+}
+void clearsave()
+{
+    ofstream fout("savegame.txt");
+    fout.close();
 }
 void handleInput(RenderWindow& window,int& gamestate, int& gameStarted,int& score, int& level,int &life,int& paddleX,int & ballX,int &ballY,int &dx,int &dy,bool& launched,int bricks[8][10])
 {
@@ -386,8 +422,22 @@ void handleInput(RenderWindow& window,int& gamestate, int& gameStarted,int& scor
                 else if (x >= 150 && x <= 450 &&
                     y >= 365 && y <= 425)
                 {
-                    if (gameStarted == 1)
-                        gamestate = 1;
+                    if (loadGame(score, life, bricks))
+                    {
+                        paddleX = 250;
+                        ballX = paddleX + 44;
+                        ballY = 638;
+                        dx = 0;
+                        dy = 0;
+                        launched = false;
+                        gameStarted = 1;
+                        gamestate = PLAYING;
+                    }    
+                    else
+                    {
+                        gameStarted = 0;
+                        gamestate = MENU;
+                    }
                 }
                 // Exit Game
                 else if (x >= 150 && x <= 450 &&
@@ -630,10 +680,12 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int& games
         }
         if (life <= 0)
         {
+            clearsave();
             gamestate = GAME_OVER;
         }
         else if (left == 0)
         {
+            clearsave();
             gamestate = WIN;
         }
         break;
@@ -771,6 +823,17 @@ int main()
     }
     int gamestate = MENU;
     int gameStarted = 0;
+    ifstream savedFile("savegame.txt");
+    int savedScore, savedLife;
+    if (savedFile)
+    {
+        savedFile >> savedScore >> savedLife;
+        if (savedFile)
+        {
+            gameStarted = 1;
+        }
+    }
+    savedFile.close();
     int score = 0;
     int level = 1;
     int life = 3;
