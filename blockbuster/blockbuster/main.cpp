@@ -7,16 +7,40 @@ using namespace std;
 using namespace sf;
 //feature 7 menu and game states
 const int MENU = 0, PLAYING = 1, GAME_OVER = 3,WIN=2; 
+// Window constants
+const int WINDOW_WIDTH = 600;
+const int WINDOW_HEIGHT = 700;
+const int FPS = 60;
+const int HUD_HEIGHT = 50;
+// Paddle constants
+const int PADDLE_WIDTH = 100;
+const int PADDLE_HEIGHT = 14;
+const int PADDLE_Y = 650;
+const int PADDLE_SPEED = 8;
+// Ball constants
+const int BALL_RADIUS = 6;
+const int BALL_SIZE = 12;
+const int BALL_SPEED_Y = 5;
+// Brick constants
+const int ROWS = 8;
+const int COLS = 10;
+const int BRICK_W = 60;
+const int BRICK_H = 25;
+const int BRICK_START_Y = 100;
+// Score and lives constants
+const int INITIAL_LIVES = 3;
+const int HIT_POINTS = 10;
+const int BREAK_POINTS = 50;
 
 
-void drawPlayer(RenderWindow& window,int paddleX,int ballX,int ballY)
+void drawPlayer(RenderWindow& window,int paddleX, int ballX, int ballY)
 {
-    RectangleShape paddle({ 100.f, 14.f });
-    CircleShape ball(6.f);
+    RectangleShape paddle({ (float)PADDLE_WIDTH,(float)PADDLE_HEIGHT});
+    CircleShape ball((float)BALL_RADIUS);
     paddle.setFillColor(Color::Cyan);
     ball.setFillColor(Color::White);
-    paddle.setPosition({ (float)paddleX,650.f });
-    ball.setPosition({ (float)ballX,(float)ballY});
+    paddle.setPosition({(float)paddleX,(float)PADDLE_Y});
+    ball.setPosition({(float)ballX,(float)ballY});
     window.draw(paddle);
     window.draw(ball);
 }
@@ -537,20 +561,20 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int& games
         //TASK 1:-PADDLE MOVEMENT
         if (Keyboard::isKeyPressed(Keyboard::Key::Left) || Keyboard::isKeyPressed(Keyboard::Key::A))
         {
-            paddleX = paddleX - 8;
+            paddleX = paddleX - PADDLE_SPEED;
         }
         if (Keyboard::isKeyPressed(Keyboard::Key::Right) || Keyboard::isKeyPressed(Keyboard::Key::D))
         {
-            paddleX = paddleX + 8;
+            paddleX = paddleX + PADDLE_SPEED;
         }
         //to keep paddle within boundry of gamestate 
         if (paddleX < 0)
         {
             paddleX = 0;
         }
-        if (paddleX > 500)
+        if (paddleX > WINDOW_WIDTH-PADDLE_WIDTH)
         {
-            paddleX = 500;
+            paddleX = WINDOW_WIDTH - PADDLE_WIDTH;
         }
         //TASK 2:-BALL MOVEMENTS
         if (launched == false)
@@ -578,7 +602,7 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int& games
             // ball movemnet
             ballX = ballX + dx;
             //TASK3:-BALL BOUNCING and paddle collision
-            if (ballX < 0 || ballX + 12>600)//ball bouncing left or right 
+            if (ballX < 0 || ballX+BALL_SIZE>WINDOW_WIDTH)//ball bouncing left or right 
             {
                 ballX = ballX - dx;//undo x_movement
                 dx = -dx;//revesing dx 
@@ -590,7 +614,7 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int& games
                 dx = -dx;
             }
             ballY = ballY + dy;
-            if (ballY < 50)//ball bouncing top
+            if (ballY < HUD_HEIGHT)//ball bouncing top
             {
                 ballY = ballY - dy;//undo y movement 
                 dy = -dy;//reversing dy
@@ -604,7 +628,7 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int& games
             if (dy > 0 && ballX + 12 > paddleX && ballX < paddleX + 100 && ballY + 12>650 && ballY < 664)
             {
                 ballY = 638;
-                dy = -5;
+                dy = -BALL_SPEED_Y;
                 int ballcentre = ballX + 6;
                 int hitposition = ballcentre - paddleX;
                 int hitsection = hitposition / 25;
@@ -637,7 +661,7 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int& games
         }
         //TASK 4:- lives and score updating
         //LIVES LOGIC 
-        if (ballY > 700)
+        if (ballY > WINDOW_HEIGHT)
         {
             life = life - 1;
             ballX = paddleX + 44;
@@ -655,12 +679,12 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int& games
                 {
                     if (bricks[r][c] == 0)
                     {
-                        score = score + 50;  
+                        score = score + BREAK_POINTS;  
 
                     }
                     else
                     {
-                        score = score + 10;
+                        score = score + HIT_POINTS;
 
                     }
                 }
@@ -752,13 +776,6 @@ void drawGame(RenderWindow& window,Font& font, int gamestate, int gameStarted,co
         winText.setFillColor(Color::Green);
         winText.setPosition({ 150.f,300.f });
         window.draw(winText);
-       
-
-        Text finalScore(font, "Final Score: "+  50);
-        winText.setFillColor(Color::Green);
-        winText.setPosition({ 150.f,300.f });
-        window.draw(winText);
-        
 
         drawFinalScore(window, font, score);
         Text enterText(font, "Press Enter", 22);
@@ -813,8 +830,8 @@ bool loadlevel(int bricks[8][10]) {
 
 int main()
 {
-    RenderWindow window(VideoMode({ 600, 700 }), "Block Buster");
-    window.setFramerateLimit(60);
+    RenderWindow window(VideoMode({ WINDOW_WIDTH,WINDOW_HEIGHT  }), "Block Buster");
+    window.setFramerateLimit(FPS);
     Font font;
     if (!font.openFromFile("arial.ttf"))
     {
@@ -836,7 +853,7 @@ int main()
     savedFile.close();
     int score = 0;
     int level = 1;
-    int life = 3;
+    int life = INITIAL_LIVES;
     int paddleX = 250;
     int ballX = 294;   //295 because requirement ballX= paddleX+44 so we take first as 294
     int ballY = 638;  //given
@@ -844,7 +861,7 @@ int main()
     int dx = 0;
     int dy = 0;
     bool launched = false;
-    int bricks[8][10] = {};  //array is empty so we need to load the file 
+    int bricks[ROWS][COLS] = {};  //array is empty so we need to load the file 
     if (!loadlevel(bricks)) {
         return 1;               //if file is not found then program get close imediatly for this function type should be bool not void 
     }
