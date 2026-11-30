@@ -546,6 +546,27 @@ bool checkingBricks(int ballX, int ballY, int bricks[8][10], bool hit[8][10], in
     }
     return collision;
 }
+
+void movepaddle(int& paddleX)
+{
+    if (Keyboard::isKeyPressed(Keyboard::Key::Left) || Keyboard::isKeyPressed(Keyboard::Key::A))
+    {
+        paddleX = paddleX - PADDLE_SPEED;
+    }
+    if (Keyboard::isKeyPressed(Keyboard::Key::Right) || Keyboard::isKeyPressed(Keyboard::Key::D))
+    {
+        paddleX = paddleX + PADDLE_SPEED;
+    }
+    //to keep paddle within boundry of gamestate 
+    if (paddleX < 0)
+    {
+        paddleX = 0;
+    }
+    if (paddleX > WINDOW_WIDTH - PADDLE_WIDTH)
+    {
+        paddleX = WINDOW_WIDTH - PADDLE_WIDTH;
+    }
+}
 void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int& gamestate, int& dx, int& dy,int &life,int bricks[8][10],int &score)
 {
     
@@ -559,23 +580,7 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int& games
     
     {
         //TASK 1:-PADDLE MOVEMENT
-        if (Keyboard::isKeyPressed(Keyboard::Key::Left) || Keyboard::isKeyPressed(Keyboard::Key::A))
-        {
-            paddleX = paddleX - PADDLE_SPEED;
-        }
-        if (Keyboard::isKeyPressed(Keyboard::Key::Right) || Keyboard::isKeyPressed(Keyboard::Key::D))
-        {
-            paddleX = paddleX + PADDLE_SPEED;
-        }
-        //to keep paddle within boundry of gamestate 
-        if (paddleX < 0)
-        {
-            paddleX = 0;
-        }
-        if (paddleX > WINDOW_WIDTH-PADDLE_WIDTH)
-        {
-            paddleX = WINDOW_WIDTH - PADDLE_WIDTH;
-        }
+        movepaddle(paddleX);
         //TASK 2:-BALL MOVEMENTS
         if (launched == false)
         {
