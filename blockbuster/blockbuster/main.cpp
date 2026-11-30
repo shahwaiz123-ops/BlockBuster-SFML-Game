@@ -409,7 +409,7 @@ bool checkingBricks(int ballX, int ballY, int bricks[8][10], bool hit[8][10], in
     }
     return collision;
 }
-void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int screen, int& dx, int& dy,int &life,int bricks[8][10],int &score)
+void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int &screen, int& dx, int& dy,int &life,int bricks[8][10],int &score)
 {
     
     /*------------------------------------
@@ -562,7 +562,7 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int screen
                 }
             }
         }
-        if (life == 0)
+        if (life <=0)
         {
             screen = 3;
         }
@@ -592,6 +592,24 @@ void drawGame(RenderWindow& window,Font& font, int screen, int gameStarted,const
         drawBricks(window,bricks);
         drawPlayer(window,paddleX,ballX,ballY);
         HUD(window, font, score, life);
+    }
+    //winning screen
+    else if (screen == 2)
+    {
+        Text winText(font,"YOU WIN!",50);
+        winText.setFillColor(Color::Green);
+        winText.setPosition({150.f,300.f});
+        window.draw(winText);
+        HUD(window,font,score,life);
+    }
+    //game over screen
+    else if (screen == 3)
+    {
+        Text loseText(font,"GAME OVER",50);
+        loseText.setFillColor(Color::Red);
+        loseText.setPosition({130.f,300.f });
+        window.draw(loseText);
+        HUD(window,font,score,life);
     }
     window.display();
 }
