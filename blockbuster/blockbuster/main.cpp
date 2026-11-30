@@ -550,8 +550,29 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int screen
                 }
             }
         }
-    }
+        //task 5 :- winning and losing logic 
+        int left= 0;
+        for (int r = 0;r < 8;r++)
+        {
+            for (int c = 0;c < 10;c++)
+            {
+                if (bricks[r][c] > 0)
+                {
+                    left++;
+                }
+            }
+        }
+        if (life == 0)
+        {
+            screen = 3;
+        }
+        else if (left == 0)
+        {
+            screen = 2;
+        }
 
+    }
+    
     
 }
 
