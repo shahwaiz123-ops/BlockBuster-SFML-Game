@@ -286,7 +286,8 @@ void drawMenu(RenderWindow& window, Font& font, int gameStarted)
     centertext(footer, 300.f, 668.f);
     window.draw(footer);
 }
-void handleInput(RenderWindow& window,int& gamestate, int& gameStarted,int& score, int& level)
+bool loadlevel(int bricks[8][10]);
+void handleInput(RenderWindow& window,int& gamestate, int& gameStarted,int& score, int& level,int &life,int& paddleX,int & ballX,int &ballY,int &dx,int &dy,bool& launched,int bricks[8][10])
 {
     while (const auto event = window.pollEvent())
     {
@@ -338,10 +339,21 @@ void handleInput(RenderWindow& window,int& gamestate, int& gameStarted,int& scor
                 if (x >= 150 && x <= 450 &&
                     y >= 280 && y <= 340)
                 {
-                    score = 0;
-                    level = 1;
-                    gameStarted = 1;
-                    gamestate = 1;
+                   
+                    if (loadlevel(bricks))
+                    {
+                        score = 0;
+                        level = 1;
+                        life = 3;
+                        paddleX = 250;
+                        ballX = paddleX+ 44;
+                        ballY = 638;
+                        dx = 0;  
+                            dy = 0;
+                            launched = false;
+                        gameStarted = 1;
+                        gamestate = PLAYING;
+                    }
                 }
                 // Continue Game
                 else if (x >= 150 && x <= 450 &&
@@ -566,7 +578,7 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int& games
                 {
                     if (bricks[r][c] == 0)
                     {
-                        score = score + 50;
+                        score = score + 50;  
 
                     }
                     else
@@ -749,8 +761,8 @@ int main()
     while (window.isOpen())
     {
         // Input
-        handleInput(window, gamestate,
-            gameStarted, score, level);
+        handleInput(window, gamestate, gameStarted, score, level,life, paddleX, ballX, ballY, dx, dy, launched, bricks);
+            
         if (!window.isOpen())
             break;
         // Update
