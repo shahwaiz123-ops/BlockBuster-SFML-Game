@@ -412,11 +412,7 @@ bool checkingBricks(int ballX, int ballY, int bricks[8][10], bool hit[8][10], in
     }
     return collision;
 }
-<<<<<<< Updated upstream
-void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int &screen, int& dx, int& dy,int &life,int bricks[8][10],int &score)
-=======
 void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int gamestate, int& dx, int& dy,int &life,int bricks[8][10],int &score)
->>>>>>> Stashed changes
 {
     
     /*------------------------------------
@@ -601,7 +597,7 @@ void drawGame(RenderWindow& window,Font& font, int gamestate, int gameStarted,co
         HUD(window, font, score, life);
     }
     //winning screen
-    else if (screen == 2)
+    else if (gamestate == WIN)
     {
         Text winText(font,"YOU WIN!",50);
         winText.setFillColor(Color::Green);
@@ -610,7 +606,7 @@ void drawGame(RenderWindow& window,Font& font, int gamestate, int gameStarted,co
         HUD(window,font,score,life);
     }
     //game over screen
-    else if (screen == 3)
+    else if (gamestate == GAME_OVER)
     {
         Text loseText(font,"GAME OVER",50);
         loseText.setFillColor(Color::Red);
