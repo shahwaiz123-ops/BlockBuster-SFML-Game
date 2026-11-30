@@ -5,6 +5,9 @@
 #include<string>
 using namespace std;
 using namespace sf;
+//feature 7 menu and game states
+const int MENU = 0, PLAYING = 1, GAME_OVER = 3,WIN=2; 
+
 
 void drawPlayer(RenderWindow& window,int paddleX,int ballX,int ballY)
 {
@@ -283,7 +286,7 @@ void drawMenu(RenderWindow& window, Font& font, int gameStarted)
     centertext(footer, 300.f, 668.f);
     window.draw(footer);
 }
-void handleInput(RenderWindow& window,int& screen, int& gameStarted,int& score, int& level)
+void handleInput(RenderWindow& window,int& gamestate, int& gameStarted,int& score, int& level)
 {
     while (const auto event = window.pollEvent())
     {
@@ -297,14 +300,14 @@ void handleInput(RenderWindow& window,int& screen, int& gameStarted,int& score, 
             event->getIf<Event::KeyPressed>())
         {
             if (key->code == Keyboard::Key::Escape)
-                screen = 0;
+                gamestate = 0;
         }
         // Mouse click
         if (const auto* click =
             event->getIf<Event::MouseButtonPressed>())
         {
             if (click->button == Mouse::Button::Left
-                && screen == 0)
+                && gamestate == 0)
             {
                 Vector2f mouse =
                     window.mapPixelToCoords(click->position);
@@ -317,14 +320,14 @@ void handleInput(RenderWindow& window,int& screen, int& gameStarted,int& score, 
                     score = 0;
                     level = 1;
                     gameStarted = 1;
-                    screen = 1;
+                    gamestate = 1;
                 }
                 // Continue Game
                 else if (x >= 150 && x <= 450 &&
                     y >= 365 && y <= 425)
                 {
                     if (gameStarted == 1)
-                        screen = 1;
+                        gamestate = 1;
                 }
                 // Exit Game
                 else if (x >= 150 && x <= 450 &&
@@ -409,14 +412,18 @@ bool checkingBricks(int ballX, int ballY, int bricks[8][10], bool hit[8][10], in
     }
     return collision;
 }
+<<<<<<< Updated upstream
 void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int &screen, int& dx, int& dy,int &life,int bricks[8][10],int &score)
+=======
+void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int gamestate, int& dx, int& dy,int &life,int bricks[8][10],int &score)
+>>>>>>> Stashed changes
 {
     
     /*------------------------------------
              TO DO FUNCTIONS 
     ------------------------------------*/
     bool hit[8][10] = {}; //for score updating
-    if (screen == 1)
+    if (gamestate == 1)
     {
     //TASK 1:-PADDLE MOVEMENT
         if (Keyboard::isKeyPressed(Keyboard::Key::Left) ||Keyboard::isKeyPressed(Keyboard::Key::A))
@@ -427,7 +434,7 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int &scree
         {
             paddleX = paddleX + 8;
         }
-        //to keep paddle within boundry of screen 
+        //to keep paddle within boundry of gamestate 
         if (paddleX < 0)
         {
             paddleX = 0;
@@ -564,11 +571,11 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int &scree
         }
         if (life <=0)
         {
-            screen = 3;
+            gamestate = 3;
         }
         else if (left == 0)
         {
-            screen = 2;
+            gamestate = 2;
         }
 
     }
@@ -578,16 +585,16 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int &scree
 
   
    
-void drawGame(RenderWindow& window,Font& font, int screen, int gameStarted,const int bricks[8][10],int paddleX,int ballX,int ballY,int score,int life)
+void drawGame(RenderWindow& window,Font& font, int gamestate, int gameStarted,const int bricks[8][10],int paddleX,int ballX,int ballY,int score,int life)
 {
     window.clear(Color(25, 25, 45));
-    // Main menu screen
-    if (screen == 0)
+    // Main menu gamestate
+    if (gamestate == 0)
     {
         drawMenu(window, font, gameStarted);
     }
-    // Gameplay screen
-    else if (screen == 1)
+    // Gameplay gamestate
+    else if (gamestate == 1)
     {
         drawBricks(window,bricks);
         drawPlayer(window,paddleX,ballX,ballY);
@@ -649,7 +656,7 @@ int main()
         cout << "Font loading failed!" << endl;
         return 1;
     }
-    int screen = 0;
+    int gamestate = MENU;
     int gameStarted = 0;
     int score = 0;
     int level = 1;
@@ -668,14 +675,14 @@ int main()
     while (window.isOpen())
     {
         // Input
-        handleInput(window, screen,
+        handleInput(window, gamestate,
             gameStarted, score, level);
         if (!window.isOpen())
             break;
         // Update
-        updategame(paddleX,ballX,ballY,launched,screen,dx,dy,life,bricks,score);
+        updategame(paddleX,ballX,ballY,launched,gamestate,dx,dy,life,bricks,score);
         // Draw
-        drawGame(window, font, screen, gameStarted,bricks,paddleX,ballX,ballY,score,life);
+        drawGame(window, font, gamestate, gameStarted,bricks,paddleX,ballX,ballY,score,life);
     }
 
     return 0;
