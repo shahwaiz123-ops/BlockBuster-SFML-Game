@@ -299,8 +299,29 @@ void handleInput(RenderWindow& window,int& gamestate, int& gameStarted,int& scor
         if (const auto* key =
             event->getIf<Event::KeyPressed>())
         {
-            if (key->code == Keyboard::Key::Escape)
-                gamestate = 0;
+            switch (gamestate)
+            {
+            case PLAYING:
+                if (key->code == Keyboard::Key::Escape)
+                {
+                    gamestate = MENU;
+
+                }
+                break;
+            case WIN:
+            case GAME_OVER:
+                if (key->code == Keyboard::Key::Enter)
+                {
+                    gameStarted = 0;
+                    gamestate = MENU;
+
+                }
+                break;
+            case MENU:
+                break;
+
+
+            }
         }
         // Mouse click
         if (const auto* click =
