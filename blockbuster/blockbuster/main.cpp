@@ -419,10 +419,13 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int& games
              TO DO FUNCTIONS 
     ------------------------------------*/
     bool hit[8][10] = {}; //for score updating
-    if (gamestate == 1)
+    switch (gamestate)
     {
-    //TASK 1:-PADDLE MOVEMENT
-        if (Keyboard::isKeyPressed(Keyboard::Key::Left) ||Keyboard::isKeyPressed(Keyboard::Key::A))
+    case PLAYING:
+    
+    {
+        //TASK 1:-PADDLE MOVEMENT
+        if (Keyboard::isKeyPressed(Keyboard::Key::Left) || Keyboard::isKeyPressed(Keyboard::Key::A))
         {
             paddleX = paddleX - 8;
         }
@@ -439,31 +442,31 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int& games
         {
             paddleX = 500;
         }
-      //TASK 2:-BALL MOVEMENTS
-        if (launched==false)
+        //TASK 2:-BALL MOVEMENTS
+        if (launched == false)
         {
             //ball staying in middle of padle
-            ballX=paddleX+44;
-            ballY=638;
+            ballX = paddleX + 44;
+            ballY = 638;
             // ball will launch when space is pressed
-            if(Keyboard::isKeyPressed(Keyboard::Key::Space))
+            if (Keyboard::isKeyPressed(Keyboard::Key::Space))
             {
                 dy = -5;
-                if(rand()%2==0)
+                if (rand() % 2 == 0)
                 {
-                    dx=3;
+                    dx = 3;
                 }
                 else
                 {
                     dx = -3;
                 }
-                launched=true;
+                launched = true;
             }
         }
         else
         {
             // ball movemnet
-            ballX=ballX+dx;
+            ballX = ballX + dx;
             //TASK3:-BALL BOUNCING and paddle collision
             if (ballX < 0 || ballX + 12>600)//ball bouncing left or right 
             {
@@ -476,7 +479,7 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int& games
                 ballX -= dx;
                 dx = -dx;
             }
-            ballY=ballY+dy;
+            ballY = ballY + dy;
             if (ballY < 50)//ball bouncing top
             {
                 ballY = ballY - dy;//undo y movement 
@@ -554,7 +557,7 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int& games
             }
         }
         //task 5 :- winning and losing logic 
-        int left= 0;
+        int left = 0;
         for (int r = 0;r < 8;r++)
         {
             for (int c = 0;c < 10;c++)
@@ -565,7 +568,7 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int& games
                 }
             }
         }
-        if (life <=0)
+        if (life <= 0)
         {
             gamestate = GAME_OVER;
         }
@@ -573,6 +576,12 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int& games
         {
             gamestate = WIN;
         }
+        break;
+    }
+    case MENU:
+    case WIN:
+    case GAME_OVER:
+        break;
 
     }
     
