@@ -587,41 +587,89 @@ void updategame(int& paddleX, int& ballX, int& ballY, bool& launched, int& games
     
     
 }
+void drawFinalScore(RenderWindow& window, Font& font, int score)
+{
+    char digits[12];
+    int temp = score;
+    int count = 1;
+    while (temp >= 10)
+    {
+        temp = temp / 10;
+        count++;
+    }
+    digits[count] = '\0';
+    temp = score;
+    for (int i = count - 1; i >= 0; i--)
+    {
+        digits[i] = (temp % 10) + '0';
+        temp = temp / 10;
+    }
 
+    Text heading(font, "Final Score:", 30);
+    centertext(heading, 300.f, 380.f);
+    window.draw(heading);
+    Text finalScore(font, digits, 30);
+    centertext(finalScore, 300.f, 420.f);
+    window.draw(finalScore);
+}
   
    
 void drawGame(RenderWindow& window,Font& font, int gamestate, int gameStarted,const int bricks[8][10],int paddleX,int ballX,int ballY,int score,int life)
 {
     window.clear(Color(25, 25, 45));
     // Main menu gamestate
-    if (gamestate == 0)
+    switch (gamestate)
+    {
+    case MENU:
     {
         drawMenu(window, font, gameStarted);
+        break;
     }
     // Gameplay gamestate
-    else if (gamestate == PLAYING)
+    case PLAYING:
     {
-        drawBricks(window,bricks);
-        drawPlayer(window,paddleX,ballX,ballY);
+        drawBricks(window, bricks);
+        drawPlayer(window, paddleX, ballX, ballY);
         HUD(window, font, score, life);
+        break;
     }
     //winning screen
-    else if (gamestate ==WIN )
+    case WIN:
     {
-        Text winText(font,"YOU WIN!",50);
+        Text winText(font, "YOU WIN!", 50);
         winText.setFillColor(Color::Green);
-        winText.setPosition({150.f,300.f});
+        winText.setPosition({ 150.f,300.f });
         window.draw(winText);
-        HUD(window,font,score,life);
+       
+
+        Text finalScore(font, "Final Score: "+  50);
+        winText.setFillColor(Color::Green);
+        winText.setPosition({ 150.f,300.f });
+        window.draw(winText);
+        
+
+        drawFinalScore(window, font, score);
+        Text enterText(font, "Press Enter", 22);
+        centertext(enterText, 300.f, 490.f);
+        window.draw(enterText);
+
+        break;
     }
     //game over screen
-    else if (gamestate == GAME_OVER)
+    case GAME_OVER:
     {
-        Text loseText(font,"GAME OVER",50);
+        Text loseText(font, "GAME OVER", 50);
         loseText.setFillColor(Color::Red);
-        loseText.setPosition({130.f,300.f });
+        loseText.setPosition({ 130.f,300.f });
         window.draw(loseText);
-        HUD(window,font,score,life);
+
+        drawFinalScore(window, font, score);
+        Text enterText(font, "Press Enter", 22);
+        centertext(enterText, 300.f, 490.f);
+        window.draw(enterText);
+
+        break;
+    }
     }
     window.display();
 }
